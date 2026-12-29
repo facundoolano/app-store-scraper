@@ -446,7 +446,7 @@ Returns:
 
 ### versionHistory
 
-Retrieves the version history for the app. Options:
+Retrieves the most recent versions of the app, as listed in the App Store website. The list is empty for apps that were never updated. Options:
 
 * `id`: the iTunes "trackId" of the app, for example `553834731` for Candy Crush Saga.
 
