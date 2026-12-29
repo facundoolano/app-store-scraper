@@ -475,6 +475,18 @@ Returns:
 ]
 ```
 
+### Throttling
+
+Every method accepts a `throttle` option with the maximum number of requests per second, which helps when the store responds with 403 errors after many requests. Use a value below 1 to wait longer between requests:
+
+```js
+var store = require('app-store-scraper');
+
+// at most one request every 5 seconds
+store.reviews({id: '553834731', page: 1, throttle: 0.2}).then(console.log);
+store.reviews({id: '553834731', page: 2, throttle: 0.2}).then(console.log);
+```
+
 ### Memoization
 
 Since every library call performs one or multiple requests to
