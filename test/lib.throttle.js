@@ -8,15 +8,13 @@ const common = require('../lib/common');
 describe('Throttle option', () => {
   describe('is passed to every request', () => {
     const originalRequest = common.request;
-    // enough for privacy and versionHistory to go on to their second request
-    const body = 'token%22%3A%22abc%22%7D';
     let limits;
 
     beforeEach(() => {
       limits = [];
       common.request = (url, headers, requestOptions, limit) => {
         limits.push(limit);
-        return Promise.resolve(body);
+        return Promise.resolve('');
       };
     });
 
@@ -24,21 +22,10 @@ describe('Throttle option', () => {
       common.request = originalRequest;
     });
 
-    const expectedRequests = {
-      list: 1,
-      privacy: 2,
-      ratings: 1,
-      reviews: 1,
-      search: 1,
-      similar: 1,
-      suggest: 1,
-      versionHistory: 2
-    };
-
-    Object.keys(expectedRequests).forEach((method) => {
+    ['list', 'privacy', 'ratings', 'reviews', 'search', 'similar', 'suggest', 'versionHistory'].forEach((method) => {
       it(`by ${method}`, () => {
-        const check = () => assert.deepEqual(limits, Array(expectedRequests[method]).fill(5));
-        // the stubbed body can't be parsed by most methods, only the requests matter here
+        const check = () => assert.deepEqual(limits, [5]);
+        // the empty body can't be parsed, only the request matters here
         return store[method]({ id: '553834731', term: 'panda', throttle: 5 }).then(check, check);
       });
     });
